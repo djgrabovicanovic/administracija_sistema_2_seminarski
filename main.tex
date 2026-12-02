@@ -1,0 +1,105 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{fontspec}
+\setmainfont{Calibri}
+\setsansfont{Calibri}
+\setmonofont{Consolas}
+
+\usepackage[serbian]{babel}
+\usepackage{geometry}
+\geometry{a4paper, margin=2.5cm}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{pdflscape}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\definecolor{primary}{HTML}{1B365D}
+\definecolor{secondary}{HTML}{2B547E}
+\definecolor{codebg}{HTML}{F0F4F8}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primary,
+    urlcolor=secondary,
+    pdftitle={Pregled različitih Linux distribucija},
+    pdfauthor={Đorđe Grabovičanović}
+}
+
+\titleformat{\section}{\Large\bfseries\color{primary}}{\thesection.}{0.5em}{}[\titlerule]
+\titleformat{\subsection}{\large\bfseries\color{secondary}}{\thesubsection}{0.5em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}Administriranje sistema 2}
+\fancyhead[R]{\small\color{gray}Pregled različitih Linux distribucija}
+\fancyfoot[R]{\small\color{gray}Strana \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+% ==================== NASLOVNA STRANA ====================
+\begin{titlepage}
+    \centering
+    {\Large\bfseries\color{primary} AKADEMIJA STRUKOVNIH STUDIJA POLITEHNIKA \par}
+    \vspace{0.3cm}
+    {\large Smer: Mrežne informacione tehnologije \par}
+    
+    \vspace{3.5cm}
+    {\LARGE\bfseries\color{secondary} SEMINARSKI RAD \par}
+    \vspace{0.4cm}
+    {\Large Predmet: Administriranje sistema 2 \par}
+    
+    \vspace{1.5cm}
+    \rule{\textwidth}{1.5pt}\\[0.4cm]
+    {\Huge\bfseries\color{primary} Pregled različitih Linux distribucija \par}
+    \rule{\textwidth}{1.5pt}
+    
+    \vspace{4cm}
+    \begin{minipage}{0.45\textwidth}
+        \begin{flushleft}
+            \textbf{\color{primary} Mentor:}\\
+            prof. dr Jelena Mitić
+        \end{flushleft}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.45\textwidth}
+        \begin{flushright}
+            \textbf{\color{primary} Student:}\\
+            Đorđe Grabovičanović\\
+            Broj indeksa: 2024/20055
+        \end{flushright}
+    \end{minipage}
+    
+    \vfill
+    {\large\bfseries Beograd, decembar 2026. \par}
+\end{titlepage}
+
+% ==================== SADRŽAJ ====================
+\renewcommand{\contentsname}{Sadržaj}
+\tableofcontents
+\newpage
+
+% ==================== POGLAVLJA ====================
+\input{administracija_sistema_2_seminarski/poglavlja/01_uvod}
+\input{administracija_sistema_2_seminarski/poglavlja/02_arhitektura}
+\input{administracija_sistema_2_seminarski/poglavlja/03_porodice}
+\input{administracija_sistema_2_seminarski/poglavlja/04_namena}
+\input{administracija_sistema_2_seminarski/poglavlja/05_init}
+\input{administracija_sistema_2_seminarski/poglavlja/06_grafika}
+\input{administracija_sistema_2_seminarski/poglavlja/07_modeli}
+\input{administracija_sistema_2_seminarski/poglavlja/08_fhs_fajlsistemi}
+\input{administracija_sistema_2_seminarski/poglavlja/09_virtuelizacija}
+\input{administracija_sistema_2_seminarski/poglavlja/10_zakljucak}
+\input{administracija_sistema_2_seminarski/poglavlja/11_literatura}
+
+\end{document}
