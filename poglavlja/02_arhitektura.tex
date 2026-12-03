@@ -1,2 +1,18 @@
 \section{Arhitektura GNU/Linux sistema i pojam distribucije}
 
+Da bi se razumela suština Linux distribucija, neophodno je razdvojiti sam \textbf{kernel (jezgro)} od ostatka operativnog sistema. Linux je strogo gledano samo jezgro operativnog sistema koje je 1991. godine počeo da razvija Linus Torvalds \cite{mitic4,gnu_linux}. Kernel predstavlja centralni sloj između fizičkog hardvera i korisničkih programa, a njegovi glavni zadaci su upravljanje procesorskim vremenom (\textit{multitasking}), upravljanje memorijom, pristup hardverskim uređajima putem drajvera i rad sa fajl sistemima \cite{mitic4}.
+
+\subsection{Odnos BSD sistema i Linuxa}
+Početkom 1990-ih godina, uporedo sa pojavom Linux kernela, iz akademske BSD grane nastali su slobodni operativni sistemi otvorenog koda — \textbf{FreeBSD}, \textbf{OpenBSD} i \textbf{NetBSD} (naslednici projekta 386BSD) \cite{loukides,freebsd_about}. Iako BSD sistemi i GNU/Linux dele zajedničko Unix nasleđe, POSIX kompatibilnost i sličnu organizaciju sistemskih alata, između njih postoje suštinske razlike:
+\begin{itemize}
+    \item \textbf{Model razvoja:} BSD operativni sistemi razvijaju se kao celoviti sistemi u okviru jedinstvenog izvornog stabla (kernel i osnovni korisnički alati održavaju se zajedno), dok je Linux prvenstveno kernel oko kojeg različite zajednice i kompanije grade distribucije.
+    \item \textbf{Licenciranje:} BSD sistemi koriste permisivnu BSD licencu, dok Linux kernel i osnovni GNU alati koriste \textbf{GNU GPL} (\textit{General Public License}), koja zahteva da sve izmene izvornog koda ostanu javno dostupne pod istom licencom.
+\end{itemize}
+\cite{gnu_linux,freebsd_about}
+
+\subsection{GNU alati, izbor kernela i dominacija Linux jezgra}
+U okviru GNU projekta Ričarda Stolmana razvijeni su ključni sistemski alati i biblioteke bez kojih korisnički prostor (\textit{user space}) ne može da funkcioniše — uključujući C biblioteku (\texttt{glibc}), kompajler (\texttt{gcc}), osnovne komande (\texttt{coreutils}) i komandnu ljusku (\texttt{bash}) \cite{gnu_linux}. Početkom 1990-ih GNU projekat je imao gotovo sve komponente operativnog sistema osim sopstvenog kernela, jer je razvoj zvaničnog mikrokernel projekta \textbf{GNU Hurd} tekao sporo i suočavao se sa tehničkim izazovima \cite{gnu_hurd}.
+
+Upravo u tom trenutku pojavio se monolitni \textbf{Linux kernel}, objavljen pod GPL licencom, koji se prirodno spojio sa postojećim GNU alatima u funkcionalan sistem formalno poznat kao \textbf{GNU/Linux} \cite{gnu_linux}. Zahvaljujući brzom tempu razvoja, otvorenom doprinosu hiljada programera, širokoj podršci za PC hardver i serverske arhitekture, kao i velikom interesovanju industrije, Linux kernel je ubrzo postao dominantno jezgro otvorenog koda, potiskujući alternative poput GNU Hurd-a na marginu i postajući osnova savremenih distribucija \cite{loukides,gnu_linux,gnu_hurd}.
+
+\textbf{Distribucija} predstavlja celovit operativni sistem spreman za instalaciju i rad, koji pored Linux kernela i GNU alata obuhvata menadžer paketa i repozitorijume, inicijalizacioni sistem (\textit{init}), podrazumevane konfiguracije i opcioni grafički podsistem \cite{mitic4}.
