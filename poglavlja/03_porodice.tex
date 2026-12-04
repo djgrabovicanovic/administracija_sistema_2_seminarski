@@ -1,2 +1,41 @@
 \section{Osnovne porodice Linux distribucija}
 
+Zbog otvorenog koda Kernela i GNU alata, kao i slobodne GPL licence, svako ima pravo da preuzme izvorni kod, izmeni ga i kreira sopstvenu distribuciju. Tokom više od tri decenije razvoja izdvojile su se tri dominantne „matične“ porodice iz kojih je izvedena velika većina današnjih operativnih sistema zasnovanih na Linuxu.
+
+\subsection{Debian porodica}
+\textbf{Debian} je jedna od najstarijih i najuticajnijih Linux distribucija, pokrenuta 1993. godine od strane Ijana Mardoka (Ian Murdock). Poznata je po izuzetnoj stabilnosti, strogom poštovanju principa slobodnog softvera i velikom broju podržanih hardverskih arhitektura \cite{debian_history}.
+\begin{itemize}
+    \item \textbf{Sistem paketa:} Koristi \texttt{.deb} pakete i \texttt{dpkg} alat na niskom nivou, dok se za svakodnevnu administraciju i rad sa mrežnim repozitorijumima koristi \textbf{APT} (\texttt{apt} / \texttt{apt-get}).
+    \item \textbf{Ciklus izdanja:} Stabilna grana (\textit{Debian Stable}) prolazi kroz dugotrajno testiranje i objavljuje se otprilike svake dve godine.
+    \item \textbf{Najpoznatiji derivati:} \textbf{Ubuntu} (razvija ga kompanija \textit{Canonical}; donosi standardna izdanja na svakih 6 meseci i \textbf{LTS — Long Term Support} verzije na svake 2 godine sa petogodišnjom podrškom), \textbf{Linux Mint} (zasnovan na Ubuntu LTS izdanjima, fokusiran na jednostavnost desktop okruženja), kao i \textbf{Kali Linux i Parrot OS} (specijalizovane distribucije za informacionu bezbednost) \cite{debian_derivatives}.
+\end{itemize}
+
+\subsection{Red Hat (RPM) porodica}
+Ova porodica je usko povezana sa korporativnim i serverskim okruženjima. Nastala je oko kompanije \textit{Red Hat}\cite{redhat_distrowatch,rhel}, koja je izgradila poslovni model zasnovan na otvorenom kodu uz komercijalnu tehničku podršku i sertifikaciju.
+\begin{itemize}
+    \item \textbf{Sistem paketa:} Koristi \texttt{.rpm} (\textit{Red Hat Package Manager}) format paketa, a moderni menadžer paketa je \textbf{DNF} (naslednik starijeg \texttt{yum} alata).
+    \item \textbf{Fedora:} Distribucija podržana od strane zajednice i Red Hat-a koja služi kao poligon za testiranje novih tehnologija, sa ciklusom izdanja na 6 meseci \cite{fedora}.
+    \item \textbf{CentOS Stream:} Kontinuirano ažurirana platforma koja stoji između Fedore i komercijalnog RHEL-a, služeći kao razvojna grana (\textit{upstream}) za buduća manja izdanja \cite{centos}.
+    \item \textbf{Red Hat Enterprise Linux (RHEL):} Komercijalni standard u velikim preduzećima, bankama i državnim institucijama, sa životnim ciklusom podrške do 10 godina \cite{rhel}.
+    \item \textbf{Rocky Linux i AlmaLinux:} Besplatne distribucije zajednice koje su 1:1 binarno kompatibilne sa RHEL-om, nastale nakon promene politike tradicionalnog CentOS projekta.
+\end{itemize}
+
+\subsubsection*{Popularnost CentOS Linux-a i zastupljenost u legacy sistemima}
+\textbf{CentOS} (\textit{Community Enterprise Operating System}) godinama je bio jedna od najpopularnijih Linux distribucija u poslovnom, hosting i serverskom okruženju, ponajviše zato što je nudio 1:1 binarnu kompatibilnost sa Red Hat Enterprise Linux-om (RHEL) bez troškova licenci. Organizacije, hosting provajderi i razvojni timovi dobijali su okruženje identično komercijalnom RHEL-u uz konzervativan ciklus izdanja i visoku stabilnost, što ga je učinilo čestim izborom za web servere, baze podataka i aplikacione servise.
+
+Visoka zastupljenost CentOS-a u tzv. \textit{legacy} (nasleđenim) sistemima proizilazi iz dugog životnog ciklusa starijih izdanja (poput CentOS 6 i naročito CentOS 7, čija je podrška trajala do juna 2024. godine), kao i iz činjenice da su mnoge poslovne aplikacije, skripte i biblioteke godinama testirane i vezane za određene verzije kernela i sistemskih paketa \cite{centos_legacy}. Pored toga, promena razvojnog modela sa klasičnog \textit{downstream} klona (\textbf{CentOS Linux}) na \textit{upstream} razvojnu granu (\textbf{CentOS Stream}) dovela je do toga da deo organizacija zadrži postojeće \textit{legacy} instance dok ne pripremi i testira migraciju na aktivno podržane sisteme kao što su \textbf{Rocky Linux}, \textbf{AlmaLinux} ili \textbf{RHEL}, čime se izbegavaju bezbednosni rizici nakon isteka podrške.
+
+\subsection{Arch porodica}
+\textbf{Arch Linux} zasnovan je na principu jednostavnosti koda i minimalizma (\textit{KISS — Keep It Simple, Stupid}), gde administrator dobija samo osnovni sistem u komandnoj liniji i sam bira i konfiguriše svaku komponentu \cite{arch}.
+\begin{itemize}
+    \item \textbf{Sistem paketa:} Koristi \textbf{pacman} menadžer paketa za zvanične binarne pakete, uz \textbf{AUR} (\textit{Arch User Repository}) — repozitorijum skripti zajednice za kompajliranje dodatnog softvera.
+    \item \textbf{Derivati:} \textbf{Manjaro} i \textbf{EndeavourOS}, koji zadržavaju svežinu softvera iz Arch ekosistema uz lakšu grafičku instalaciju.
+\end{itemize}
+
+\subsection{Nezavisne i specijalizovane distribucije}
+Pored tri glavne grane postoje i distribucije sa sopstvenom infrastrukturom \cite{distrowatch}:
+\begin{itemize}
+    \item \textbf{openSUSE / SUSE Linux Enterprise (SLE):} Evropski konkurent Red Hat-u, poznat po centralnom administrativnom alatu \textbf{YaST}, menadžeru paketa \texttt{zypper} i podeli na stabilni \textit{openSUSE Leap} i kontinuirani \textit{openSUSE Tumbleweed}.
+    \item \textbf{Gentoo i Slackware:} Tehnički zahtevne distribucije — Slackware poštuje izvornu Unix tradiciju, dok se Gentoo zasniva na kompajliranju svog softvera iz izvornog koda putem sistema \textit{Portage}.
+    \item \textbf{Alpine Linux:} Izuzetno lagana distribucija zasnovana na \texttt{musl} C biblioteci i \texttt{BusyBox} alatima (veličine svega nekoliko megabajta), koja predstavlja standard za kontejnerske slike.
+\end{itemize}
