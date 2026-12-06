@@ -1,2 +1,16 @@
 \section{Razlike u inicijalizacionim sistemima (Init sistemi)}
 
+Nakon što bootloader (\texttt{GRUB}) učita Linux kernel u memoriju, kernel inicijalizuje hardver, montira koreni fajl sistem (\texttt{/}) i pokreće prvi proces u korisničkom prostoru kojem dodeljuje identifikator \textbf{PID 1}. Taj proces naziva se \textbf{init (inicijalizacioni sistem)} i predstavlja „roditelja“ svih ostalih procesa u sistemu \cite{init}.
+
+\subsection{Kratak istorijski razvoj (SysVinit i Upstart)}
+\begin{itemize}
+    \item \textbf{SysVinit (System V Init):} Tradicionalni inicijalizacioni sistem preuzet iz AT\&T Unix System V arhitekture, zasnovan na nivoima izvršavanja (\textit{runlevels} 0–6) i sekvencijalnim \textit{shell} skriptama u \texttt{/etc/init.d/}. Njegov glavni nedostatak bilo je redosledno pokretanje servisa koje je usporavalo podizanje sistema i otežavalo praćenje zavisnosti.
+    \item \textbf{Upstart:} Razvijen 2006. godine u kompaniji Canonical kao sistem vođen događajima (\textit{event-driven}) koji je ubrzao podizanje Ubuntu i RHEL 6 sistema, ali je zbog složenosti definisanja zavisnosti kasnije zamenjen systemd-om \cite{upstart}.
+\end{itemize}
+
+\subsection{Savremeni inicijalizacioni sistemi (systemd, OpenRC, runit)}
+\begin{itemize}
+    \item \textbf{systemd:} Podrazumevani init sistem na Debianu, Ubuntu-u, RHEL-u, Fedori, openSUSE-u i Arch Linux-u. Koristi deklarativne konfiguracione fajlove (\texttt{.service}, \texttt{.socket}, \texttt{.mount}, \texttt{.target}), omogućava agresivnu \textbf{paralelizaciju} pokretanja servisa, centralizovano binarno logovanje (\texttt{journalctl}) i upravljanje resursima putem \textit{cgroups} mehanizma.
+    \item \textbf{OpenRC:} Modularni init sistem zasnovan na stablu zavisnosti koji zadržava kompatibilnost sa shell skriptama uz paralelno pokretanje servisa; koriste ga \textbf{Alpine Linux} i \textbf{Gentoo}.
+    \item \textbf{runit i s6:} Minimalistički i brzi init sistemi usmereni na nadzor procesa (\textit{process supervision}), popularni kod distribucija koje izbegavaju systemd, poput \textbf{Void Linux-a} i \textbf{Artix Linux-a}.
+\end{itemize}
