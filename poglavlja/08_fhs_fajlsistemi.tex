@@ -1,6 +1,6 @@
 \section{Filesystem Hierarchy Standard (FHS) i fajl sistemi}
 
-Bez obzira na to kojoj porodici pripada distribucija, organizacija direktorijuma na GNU/Linux sistemima prati \textbf{FHS (\textit{Filesystem Hierarchy Standard})} specifikaciju, koja omogućava administratorima i softveru predvidiv raspored sistemskih resursa /cite{fhs}.
+Bez obzira na to kojoj porodici pripada distribucija, organizacija direktorijuma na GNU/Linux sistemima prati \textbf{FHS (\textit{Filesystem Hierarchy Standard})} specifikaciju, koja omogućava administratorima i softveru predvidiv raspored sistemskih resursa /cite{fhs,mitic5}.
 
 \subsection{Hijerarhija direktorijuma prema FHS standardu}
 Celokupan fajl sistem počinje od jednog korena (\texttt{/}), a ključni sistemski direktorijumi su:
@@ -15,7 +15,7 @@ Celokupan fajl sistem počinje od jednog korena (\texttt{/}), a ključni sistems
 \end{itemize}
 
 \subsection{Najznačajniji Linux fajl sistemi i montiranje (mounting)}
-Izbor fajl sistema direktno utiče na performanse, pouzdanost i mogućnosti oporavka podataka na različitim distribucijama \cite{file_systems}:
+Izbor fajl sistema direktno utiče na performanse, pouzdanost i mogućnosti oporavka podataka na različitim distribucijama \cite{file_systems,mitic5}:
 \begin{itemize}
     \item \textbf{ext4 (\textit{Fourth Extended Filesystem}):} Podrazumevani fajl sistem na većini distribucija (Debian, Ubuntu, Linux Mint). Predstavlja zreo, pouzdan \textit{journaling} fajl sistem odličnih opštih performansi i niske složenosti održavanja.
     \item \textbf{XFS:} Visokoperformansni 64-bitni \textit{journaling} fajl sistem optimizovan za rad sa velikim datotekama i paralelnim ulazno-izlaznim operacijama; podrazumevani je izbor na \textbf{RHEL}, \textbf{Rocky Linux} i \textbf{AlmaLinux} sistemima.

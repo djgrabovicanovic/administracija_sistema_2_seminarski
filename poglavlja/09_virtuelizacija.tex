@@ -1,2 +1,11 @@
 \section{Virtuelizacija, kontejnerizacija i praktična administracija}
 
+U savremenoj administraciji i obrazovanju, pokretanje i ispitivanje različitih Linux distribucija najčešće se sprovodi putem \textbf{virtuelizacije} i \textbf{kontejnerizacije}, koje rešavaju različite infrastrukturne zadatke \cite{mitic1,mitic2}.
+
+\subsection{Virtuelizacija naspram kontejnerizacije}
+\begin{itemize}
+    \item \textbf{Hardverska virtuelizacija (virtuelne mašine):} Hipervizor Tipa 1 (poput \textbf{KVM-a}, \textbf{VMware ESXi} ili \textbf{Hyper-V}) u produkciji, odnosno hipervizor Tipa 2 (poput \textbf{Oracle VM VirtualBox-a}) na radnim stanicama, emulira kompletan virtuelni hardver. Svaka virtuelna mašina pokreće sopstveni, potpuno izolovani Linux kernel i sopstvenu distribuciju, što omogućava istovremeno pokretanje npr. Ubuntu klijenta i Rocky Linux servera na istom domaćinu, uz korišćenje \textit{snapshot} mehanizma za bezbedno testiranje izmena.
+    \item \textbf{Kontejnerizacija (Docker, Podman, Kubernetes):} Za razliku od virtuelnih mašina, kontejneri ne pokreću poseban kernel, već \textbf{dele kernel operativnog sistema domaćina}, dok se izolacija procesa, mreže i fajl sistema ostvaruje pomoću Linux kernel mehanizama \textbf{namespaces} i \textbf{cgroups}. Zbog toga kontejneri zauzimaju znatno manje memorije i pokreću se u deliću sekunde, što je dovelo do velike popularnosti minimalističkih distribucija poput \textbf{Alpine Linux-a} za izradu osnovnih kontejnerskih slika.
+\end{itemize}
+
+Bez obzira na to da li se distribucija izvršava na fizičkom hardveru, u VirtualBox virtuelnoj mašini ili unutar kontejnera, temelji administracije ostaju zajednički: rad u komandnoj liniji, kontrola pristupa putem vlasništva i dozvola (\texttt{rwx}), upravljanje procesima i mrežna konfiguracija.
