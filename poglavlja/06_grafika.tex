@@ -1,2 +1,25 @@
 \section{Grafički podsistemi: X Window System (X11) i Wayland}
 
+Za razliku od operativnog sistema Windows, gde je grafički interfejs duboko ugrađen u samo jezgro sistema i ne može se ukloniti, kod GNU/Linux sistema grafički prikaz je potpuno odvojen sloj u korisničkom prostoru. Između kernela (koji upravlja grafičkom karticom putem DRM/KMS drajvera) i desktop okruženja (GNOME, KDE Plasma, Xfce) nalazi se \textbf{display server (grafički server)} zadužen za iscrtavanje prozora na ekranu i prosleđivanje unosa sa tastature i miša aplikacijama.
+
+\subsection{Kratka istorija i arhitektura X servera}
+\textbf{X Window System (skraćeno X11 ili jednostavno X)} nastao je 1984. godine na univerzitetu \textbf{MIT} (\textit{Massachusetts Institute of Technology}) u okviru projekta \textit{Athena}, sa ciljem da obezbedi mrežni, hardverski nezavisan grafički interfejs za heterogene Unix radne stanice. Verzija protokola \textbf{X11} objavljena je 1987. godine i ostala je nepromenjena u svojoj osnovi skoro četiri decenije. Nakon što je projekat \texttt{XFree86} 2004. godine promenio licencu na način nekompatibilan sa GPL-om, zajednica je formirala \textbf{X.Org Foundation}, čiji je \textbf{X.Org Server} postao standardna implementacija X11 protokola na svim Linux distribucijama \cite{x11_history}.
+
+Ključna osobina X11 arhitekture jeste \textbf{klijent-server model sa mrežnom transparentnošću}:
+\begin{itemize}
+    \item \textbf{X Server} je proces koji ima direktan pristup ekranu, tastaturi i mišu. On iscrtava grafičke primitive i šalje događaje (klik miša, pritisak tastera) aplikacijama.
+    \item \textbf{X Klijenti} su same grafičke aplikacije (npr. veb pregledač, terminal, LibreOffice) koje šalju zahteve X serveru šta treba da prikaže.
+    \item \textbf{Mrežna transparentnost} omogućava da X klijent (aplikacija) radi na udaljenom Linux serveru, dok se njena slika prikazuje na lokalnom računaru administratora putem \texttt{SSH X11 Forwarding} mehanizma — što je u vreme nastanka X11 predstavljalo revolucionarnu prednost.
+\end{itemize}
+
+\subsection{Ograničenja X11 protokola i prelazak na Wayland}
+Iako je X11 bio izuzetno fleksibilan za vreme kada su aplikacije bile sastavljene od jednostavnih dvodimenzionalnih okvira i tekstualnih polja, savremeni zahtevi (3D akceleracija, ekrani visoke gustine piksela HiDPI, promenljive stope osvežavanja i stroga bezbednosna izolacija) otkrili su duboke arhitektonske slabosti X servera \cite{wayland}:
+\begin{itemize}
+    \item \textbf{Složenost i zastarelost protokola:} X server i dalje u sebi nosi podršku za zastarele fontove i primitive iz 1980-ih, dok savremene aplikacije same renderuju svoj sadržaj u memoriji i koriste X server samo kao posrednika za kopiranje gotovih bafera slike na ekran, što stvara nepotrebno kašnjenje i cepanje slike (\textit{screen tearing}).
+    \item \textbf{Nedostatak bezbednosne izolacije:} Prema izvornom dizajnu X11 protokola, svaki X klijent povezan na isti X server može da prati unose sa tastature namenjene drugim prozorima (što olakšava rad \textit{keylogger} programa) i da snima sadržaj celog ekrana bez dozvole korisnika.
+    \item \textbf{Ograničena podrška za više monitora:} X11 sve monitore posmatra kao jedan veliki virtuelni pravougaonik, zbog čega ima ozbiljne poteškoće sa različitim skaliranjem (npr. laptop sa 4K ekranom i eksterni Full HD monitor) i različitim frekvencijama osvežavanja (60 Hz i 144 Hz istovremeno).
+\end{itemize}
+
+\textbf{Wayland}, projekat koji je 2008. godine pokrenuo Kristijan Hegsberg (takođe jedan od glavnih programera X.Org-a), osmišljen je kao moderna zamena za X11. Wayland nije poseban server u tradicionalnom smislu, već \textbf{protokol direktne komunikacije između kompozitora (\textit{compositor}) i klijenata}. U Wayland arhitekturi objedinjene su uloge display servera i menadžera prozora (npr. \texttt{Mutter} u GNOME-u ili \texttt{KWin} u KDE Plasmi). Svaka aplikacija iscrtava sopstveni prozor direktno u grafičku memoriju, a kompozitor bezbedno sklapa završnu sliku ekrana.
+
+Danas su sve vodeće desktop distribucije — uključujući \textbf{Ubuntu, Fedoru, Debian i openSUSE} — prešle na Wayland kao podrazumevani grafički protokol, dok se starije X11 aplikacije izvršavaju bez izmena putem sloja kompatibilnosti \texttt{XWayland}. Ipak, X11 server ostaje dostupan u repozitorijumima i dalje se koristi kod laganih okruženja (poput Xfce, LXQt ili i3) i na sistemima gde je potrebna kompatibilnost sa starijim vlasničkim drajverima ili alatima za daljinski pristup \cite{xwayland}.
