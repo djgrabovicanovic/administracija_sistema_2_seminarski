@@ -1,0 +1,277 @@
+{
+  "output": "pregled_linux_distribucija.pptx",
+  "footer_prefix": "Administriranje sistema 2  |  Pregled različitih Linux distribucija",
+  "meta": {
+    "institution": "AKADEMIJA STRUKOVNIH STUDIJA POLITEHNIKA — Mrežne informacione tehnologije",
+    "title": "Pregled različitih Linux distribucija",
+    "subtitle": "Seminarski rad — Administriranje sistema 2",
+    "student": "Đorđe Grabovičanović (2024/20055)",
+    "mentor": "prof. dr Jelena Mitić",
+    "date": "Beograd, decembar 2026."
+  },
+  "slides": [
+    {
+      "type": "bullets",
+      "title": "Istorijski kontekst: Unix, POSIX i GNU",
+      "items": [
+        {
+          "lead": "1970-e (AT&T Bell Labs)",
+          "text": "nastanak Unixa; 1980-ih podela na System V i BSD."
+        },
+        {
+          "lead": "POSIX i GNU (1983)",
+          "text": "standardizacija interfejsa i razvoj alata (glibc, gcc, coreutils, bash)."
+        },
+        {
+          "lead": "1991. godina",
+          "text": "monolitni Linux kernel popunjava prazninu dok GNU Hurd kasni."
+        },
+        {
+          "lead": "Distribucija",
+          "text": "kernel + GNU alati + menadžer paketa + init + podrazumevana podešavanja."
+        }
+      ]
+    },
+    {
+      "type": "bullets",
+      "title": "GNU/Linux naspram BSD sistema",
+      "items": [
+        {
+          "lead": "Šta je Linux",
+          "text": "strogo gledano samo jezgro — procesi, memorija, drajveri, fajl sistemi."
+        },
+        {
+          "lead": "Model razvoja",
+          "text": "BSD održava kernel i bazni userland u jednom stablu; Linux okuplja distribucije."
+        },
+        {
+          "lead": "Licenciranje",
+          "text": "permisivna BSD licenca naspram GNU GPL (izmene koda ostaju pod GPL)."
+        },
+        {
+          "lead": "Predstavnici",
+          "text": "FreeBSD, OpenBSD i NetBSD kao naslednici 386BSD linije."
+        }
+      ]
+    },
+    {
+      "type": "bullets",
+      "title": "Glavne porodice distribucija",
+      "items": [
+        {
+          "lead": "Debian",
+          "text": ".deb, dpkg/APT; Debian Stable (~2 god.), Ubuntu (LTS 5 god.), Linux Mint, Kali."
+        },
+        {
+          "lead": "Red Hat (RPM)",
+          "text": ".rpm, DNF; Fedora (6 mes.), CentOS Stream, RHEL (do 10 god.), Rocky, Alma."
+        },
+        {
+          "lead": "Arch",
+          "text": "minimalizam (KISS), pacman + AUR; derivati Manjaro i EndeavourOS."
+        },
+        {
+          "lead": "Nezavisne",
+          "text": "openSUSE/SLE (YaST, zypper), Gentoo (Portage), Slackware, Alpine (musl + BusyBox)."
+        }
+      ]
+    },
+    {
+      "type": "bullets",
+      "title": "CentOS nasleđe i izbor prema nameni",
+      "items": [
+        {
+          "lead": "CentOS Linux",
+          "text": "godinama 1:1 klon RHEL-a; CentOS 7 podržan do juna 2024."
+        },
+        {
+          "lead": "Migracija",
+          "text": "prelazak na CentOS Stream usmerio produkciju ka Rocky, AlmaLinux ili RHEL."
+        },
+        {
+          "lead": "Desktop",
+          "text": "Ubuntu Desktop, Linux Mint; Fedora Workstation za novije razvojne alate."
+        },
+        {
+          "lead": "Serveri i bezbednost",
+          "text": "headless SSH, SELinux (RHEL klonovi); Kali i Parrot za testiranje."
+        }
+      ]
+    },
+    {
+      "type": "bullets",
+      "title": "Inicijalizacioni sistemi (PID 1)",
+      "items": [
+        {
+          "lead": "Uloga",
+          "text": "bootloader (GRUB) učitava kernel; kernel pokreće PID 1 kao roditelja procesa."
+        },
+        {
+          "lead": "SysVinit",
+          "text": "runlevels 0–6 i sekvencijalne skripte u /etc/init.d/; sporije podizanje."
+        },
+        {
+          "lead": "Upstart",
+          "text": "event-driven prelazno rešenje (Ubuntu, RHEL 6), zamenjeno zbog zavisnosti."
+        },
+        {
+          "lead": "Savremeni",
+          "text": "systemd (paralelno, journalctl, cgroups), OpenRC (Alpine, Gentoo), runit/s6."
+        }
+      ]
+    },
+    {
+      "type": "bullets",
+      "title": "Grafički podsistemi: X11 i Wayland",
+      "items": [
+        {
+          "lead": "Odvojeni sloj",
+          "text": "između DRM/KMS u kernelu i okruženja (GNOME, KDE, Xfce) stoji display server."
+        },
+        {
+          "lead": "X11 (1984/1987)",
+          "text": "klijent-server i mrežna transparentnost (SSH X11 Forwarding)."
+        },
+        {
+          "lead": "Slabosti X11",
+          "text": "tearing, nema izolacije unosa (keyloggeri), loš mešani HiDPI i refresh rate."
+        },
+        {
+          "lead": "Wayland",
+          "text": "direktan protokol aplikacija–kompozitor; XWayland za starije X11 programe."
+        }
+      ]
+    },
+    {
+      "type": "bullets",
+      "title": "Isporuka, izdanja i nepromenljivost",
+      "items": [
+        {
+          "lead": "Binarne naspram izvornih",
+          "text": "prevedeni paketi (brzina) naspram lokalnog kompajliranja (Gentoo, LFS)."
+        },
+        {
+          "lead": "Fixed / LTS",
+          "text": "zamrznute verzije i bezbednosne zakrpe (2–10 godina) za predvidivost."
+        },
+        {
+          "lead": "Rolling Release",
+          "text": "kontinuirana ažuriranja (Arch, Tumbleweed, Void) uz veći rizik lomova."
+        },
+        {
+          "lead": "Immutable / atomic",
+          "text": "read-only / ili /usr, atomska slika i rollback; Flatpak, Distrobox."
+        }
+      ]
+    },
+    {
+      "type": "bullets",
+      "title": "FHS hijerarhija i fajl sistemi",
+      "items": [
+        {
+          "lead": "Ključni direktorijumi",
+          "text": "/etc (konfiguracija), /var (logovi, baze), /boot, /home, /dev, /proc, /sys."
+        },
+        {
+          "lead": "ext4",
+          "text": "pouzdan journaling podrazumevani izbor na Debianu i Ubuntu-u."
+        },
+        {
+          "lead": "XFS",
+          "text": "64-bitni journaling za velike fajlove i paralelni I/O (RHEL, Rocky, Alma)."
+        },
+        {
+          "lead": "Btrfs i montiranje",
+          "text": "CoW, snapshots, subvolumes (Fedora, openSUSE); mount, lsblk, /etc/fstab + UUID."
+        }
+      ]
+    },
+    {
+      "type": "bullets",
+      "title": "Virtuelizacija i kontejnerizacija",
+      "items": [
+        {
+          "lead": "VM (Tip 1 i Tip 2)",
+          "text": "KVM, ESXi, Hyper-V / VirtualBox; poseban kernel i snapshot po mašini."
+        },
+        {
+          "lead": "Kontejneri",
+          "text": "Docker, Podman, Kubernetes; dele kernel domaćina (namespaces + cgroups)."
+        },
+        {
+          "lead": "Alpine u slikama",
+          "text": "mali otisak (musl + BusyBox) ubrzava prenos i pokretanje."
+        },
+        {
+          "lead": "Zajednička osnova",
+          "text": "CLI, vlasništvo i dozvole (rwx), procesi i mreža ostaju isti."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Uporedni pregled distribucija",
+      "headers": [
+        "Distribucija",
+        "Paketi",
+        "Izdanje",
+        "Init",
+        "Tipična namena"
+      ],
+      "rows": [
+        [
+          "Debian Stable",
+          ".deb / APT",
+          "Fiksno (~2 g.)",
+          "systemd",
+          "Veb, mejl, mrežni servisi"
+        ],
+        [
+          "Ubuntu LTS",
+          ".deb / APT",
+          "LTS (5 g.)",
+          "systemd",
+          "Desktop i javni cloud"
+        ],
+        [
+          "RHEL / Rocky / Alma",
+          ".rpm / DNF",
+          "Fiksno (do 10 g.)",
+          "systemd",
+          "Kritični serveri, SELinux"
+        ],
+        [
+          "Fedora Workstation",
+          ".rpm / DNF",
+          "6 meseci",
+          "systemd",
+          "Razvoj i noviji alati"
+        ],
+        [
+          "Arch Linux",
+          "pacman + AUR",
+          "Rolling",
+          "systemd",
+          "Prilagođeni sistemi"
+        ],
+        [
+          "Alpine Linux",
+          "apk",
+          "Fiksno (kratko)",
+          "OpenRC",
+          "Kontejnerske slike"
+        ]
+      ]
+    },
+    {
+      "type": "bullets",
+      "title": "Zaključak",
+      "items": [
+        "Raznolikost distribucija proizilazi iz modularnosti GNU/Linux sistema, ne iz haosa.",
+        "Isti kernel spaja servere, radne stanice, nepromenljive sisteme i kontejnere.",
+        "Izbor zavisi od životnog ciklusa, rizika nadogradnje i operativnih navika tima.",
+        "Za administratora su presudni migracija legacy sistema, fajl sistem i izolacija."
+      ]
+    }
+  ]
+}
