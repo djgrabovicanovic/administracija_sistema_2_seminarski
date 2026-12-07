@@ -13,7 +13,7 @@ Ključna osobina X11 arhitekture jeste \textbf{klijent-server model sa mrežnom 
 \end{itemize}
 
 \subsection{Ograničenja X11 protokola i prelazak na Wayland}
-Iako je X11 bio izuzetno fleksibilan za vreme kada su aplikacije bile sastavljene od jednostavnih dvodimenzionalnih okvira i tekstualnih polja, savremeni zahtevi (3D akceleracija, ekrani visoke gustine piksela HiDPI, promenljive stope osvežavanja i stroga bezbednosna izolacija) otkrili su duboke arhitektonske slabosti X servera \cite{wayland}:
+Iako je X11 bio izuzetno fleksibilan za vreme kada su aplikacije bile sastavljene od jednostavnih dvodimenzionalnih okvira i tekstualnih polja, savremeni zahtevi (3D akceleracija, ekrani visoke gustine piksela HiDPI, promenljive stope osvežavanja i stroga bezbednosna izolacija) otkrili su duboke arhitektonske slabosti X servera \cite{wayland,wayland_faq}:
 \begin{itemize}
     \item \textbf{Složenost i zastarelost protokola:} X server i dalje u sebi nosi podršku za zastarele fontove i primitive iz 1980-ih, dok savremene aplikacije same renderuju svoj sadržaj u memoriji i koriste X server samo kao posrednika za kopiranje gotovih bafera slike na ekran, što stvara nepotrebno kašnjenje i cepanje slike (\textit{screen tearing}).
     \item \textbf{Nedostatak bezbednosne izolacije:} Prema izvornom dizajnu X11 protokola, svaki X klijent povezan na isti X server može da prati unose sa tastature namenjene drugim prozorima (što olakšava rad \textit{keylogger} programa) i da snima sadržaj celog ekrana bez dozvole korisnika.
