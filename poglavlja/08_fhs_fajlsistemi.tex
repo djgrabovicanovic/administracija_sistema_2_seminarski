@@ -1,2 +1,25 @@
 \section{Filesystem Hierarchy Standard (FHS) i fajl sistemi}
 
+Bez obzira na to kojoj porodici pripada distribucija, organizacija direktorijuma na GNU/Linux sistemima prati \textbf{FHS (\textit{Filesystem Hierarchy Standard})} specifikaciju, koja omogućava administratorima i softveru predvidiv raspored sistemskih resursa /cite{fhs}.
+
+\subsection{Hijerarhija direktorijuma prema FHS standardu}
+Celokupan fajl sistem počinje od jednog korena (\texttt{/}), a ključni sistemski direktorijumi su:
+\begin{itemize}
+    \item \texttt{/bin} i \texttt{/sbin} (često simboličke veze ka \texttt{/usr/bin} i \texttt{/usr/sbin}) — osnovne izvršne datoteke i administrativni alati.
+    \item \texttt{/etc} — tekstualni konfiguracioni fajlovi celog sistema i servisa (npr. \texttt{/etc/fstab}, \texttt{/etc/passwd}).
+    \item \texttt{/var} — promenljivi podaci tokom rada sistema, uključujući sistemske dnevnike (\texttt{/var/log}), keš paketa i baze podataka.
+    \item \texttt{/home} i \texttt{/root} — matični direktorijumi običnih korisnika i superkorisnika (\texttt{root}).
+    \item \texttt{/boot} — Linux kernel (\texttt{vmlinuz}), inicijalni RAM disk (\texttt{initramfs}) i konfiguracija bootloadera.
+    \item \texttt{/dev}, \texttt{/proc} i \texttt{/sys} — specijalni i virtuelni direktorijumi koji predstavljaju hardverske uređaje i interfejs ka parametrima aktivnog kernela.
+    \item \texttt{/mnt} i \texttt{/media} — tačke montiranja za privremene i prenosive skladišne uređaje.
+\end{itemize}
+
+\subsection{Najznačajniji Linux fajl sistemi i montiranje (mounting)}
+Izbor fajl sistema direktno utiče na performanse, pouzdanost i mogućnosti oporavka podataka na različitim distribucijama \cite{file_systems}:
+\begin{itemize}
+    \item \textbf{ext4 (\textit{Fourth Extended Filesystem}):} Podrazumevani fajl sistem na većini distribucija (Debian, Ubuntu, Linux Mint). Predstavlja zreo, pouzdan \textit{journaling} fajl sistem odličnih opštih performansi i niske složenosti održavanja.
+    \item \textbf{XFS:} Visokoperformansni 64-bitni \textit{journaling} fajl sistem optimizovan za rad sa velikim datotekama i paralelnim ulazno-izlaznim operacijama; podrazumevani je izbor na \textbf{RHEL}, \textbf{Rocky Linux} i \textbf{AlmaLinux} sistemima.
+    \item \textbf{Btrfs (\textit{B-tree Filesystem}):} Savremeni \textit{Copy-on-Write (CoW)} fajl sistem koji podržava ugrađene snimke stanja (\textit{snapshots}), kompresiju, podvolumene (\textit{subvolumes}) i proveru integriteta podataka; podrazumevano ga koriste \textbf{Fedora Workstation} i \textbf{openSUSE}.
+\end{itemize}
+
+Za razliku od Windows operativnog sistema gde particije dobijaju slovne oznake (\texttt{C:}, \texttt{D:}), u Linuxu se novi diskovi i particije priključuju u jedinstveno stablo direktorijuma procesom \textbf{montiranja (\textit{mounting})} pomoću komande \texttt{mount} (odnosno \texttt{umount} za demontiranje), uz pregled blok uređaja putem alata \texttt{lsblk} i \texttt{df -h}. Trajno montiranje pri svakom pokretanju sistema definiše se u konfiguracionoj datoteci \texttt{/etc/fstab} korišćenjem jedinstvenih identifikatora particija (\textbf{UUID}).

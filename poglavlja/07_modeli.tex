@@ -1,2 +1,18 @@
 \section{Modeli isporuke, izdanja i nepromenljivosti distribucija}
 
+Pored podele po matičnim porodicama, inicijalizacionim sistemima i grafičkim podsistemima, Linux distribucije se razlikuju po načinu kompajliranja paketa, dinamici objavljivanja novih verzija i zaštiti osnovnog sistemskog stabla od izmena \cite{package_mng}.
+
+\subsection{Binarne i izvorne (source) distribucije}
+\begin{itemize}
+    \item \textbf{Binarne distribucije} (Debian, Ubuntu, RHEL, Rocky Linux, Arch Linux) isporučuju pakete koji su već prevedeni u mašinski kod za određenu procesorsku arhitekturu (\texttt{x86\_64}, \texttt{aarch64}). Prednosti su brza instalacija, manja potrošnja procesorskih resursa i centralizovano testiranje paketa.
+    \item \textbf{Izvorne (\textit{source-based}) distribucije} (\textbf{Gentoo Linux}, \textbf{Linux From Scratch}) preuzimaju izvorni kod i kompajliraju softver lokalno na ciljnoj mašini (npr. putem sistema \textit{Portage} i \texttt{USE} zastavica). To omogućava finu hardversku optimizaciju, ali zahteva više vremena i administrativnog znanja.
+\end{itemize}
+
+\subsection{Modeli izdanja: Fixed/LTS naspram Rolling Release}
+\begin{itemize}
+    \item \textbf{Fiksni model i LTS (\textit{Fixed / Long Term Support}):} Distribucija se objavljuje kao celovita verzija (npr. Debian 12, Ubuntu 24.04 LTS, RHEL 9) kod koje se verzije kernela i glavnih biblioteka zamrzavaju, a tokom životnog ciklusa (2 do 10 godina) primenjuju se samo bezbednosne zakrpe i ispravke grešaka. Ovaj model garantuje stabilnost i predvidivost u produkciji, uz cenu nešto starijih verzija aplikacija.
+    \item \textbf{Kontinuirani model (\textit{Rolling Release}):} Distribucija nema velike međugeneracijske nadogradnje (poput \textbf{Arch Linux-a}, \textbf{openSUSE Tumbleweed-a} ili \textbf{Void Linux-a}); sistem se instalira jednom i svakodnevnim ažuriranjem kontinuirano dobija najnovije verzije kernela, drajvera i aplikacija. Pogodan je za noviji hardver i razvojna okruženja, ali nosi veći rizik od nekompatibilnosti nakon ažuriranja.
+\end{itemize}
+
+\subsection{Nepromenljive (immutable / atomic) distribucije}
+\textbf{Nepromenljive (\textit{immutable / atomic}) distribucije} — kao što su \textbf{Fedora Silverblue / Kinoite}, \textbf{openSUSE Aeon / Kalpa} i \textbf{NixOS} — montiraju koreni fajl sistem (\texttt{/} ili \texttt{/usr}) samo za čitanje (\textit{read-only}) tokom rada. Ažuriranja se ne vrše izmenom pojedinačnih paketa na licu mesta, već atomski kao nove sistemske slike, uz mogućnost trenutnog povratka (\textit{rollback}) na prethodno ispravno stanje pri ponovnom pokretanju. Korisničke aplikacije se odvajaju od osnovnog sistema putem formata \textbf{Flatpak}, \textbf{Snap}, \textbf{AppImage} ili alata zasnovanih na kontejnerima (\texttt{Distrobox}, \texttt{Toolbox}), dok podaci ostaju upisivi u \texttt{/var} i \texttt{/home}.
