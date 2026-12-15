@@ -1,0 +1,39 @@
+\section{Uporedni pregled Linux distribucija i poređenje sa drugim operativnim sistemima}
+
+Nakon detaljnog razmatranja porodica, inicijalizacionih sistema, grafičkih podsistema, modela izdanja i fajl sistema, u ovom poglavlju dat je sažet uporedni pregled najznačajnijih Linux distribucija u praksi, kao i poređenje GNU/Linux ekosistema sa drugim vodećim operativnim sistemima.
+
+\subsection{Uporedni pregled izabranih Linux distribucija}
+U Tabeli~\ref{tab:poredjenje_distribucija} prikazane su ključne tehničke karakteristike reprezentativnih distribucija iz različitih porodica i modela isporuke, obuhvatajući sistem paketa, ciklus izdanja, podrazumevani inicijalizacioni sistem, fajl sistem i tipičnu oblast primene \cite{mitic4,debian_history,rhel,arch,distrowatch}.
+
+\begin{landscape}
+\begin{table}[p]
+\centering
+\caption{Uporedni pregled tehničkih karakteristika reprezentativnih Linux distribucija}
+\label{tab:poredjenje_distribucija}
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{>{\bfseries}l l l l l >{\raggedright\arraybackslash}X}
+\toprule
+Distribucija & Porodica / osnova & Paketi / menadžer & Model izdanja & Init / podraz. FS & Tipična namena \\
+\midrule
+Debian Stable & Debian & \texttt{.deb} / \texttt{apt} & Fiksni (~2 god.) & \texttt{systemd} / \texttt{ext4} & Veb, mejl, mrežni i infrastrukturni servisi \\
+Ubuntu LTS & Debian & \texttt{.deb} / \texttt{apt}, \texttt{snap} & LTS (5 god. podrške) & \texttt{systemd} / \texttt{ext4} & Desktop radne stanice i javne \textit{cloud} platforme \\
+RHEL / Rocky / AlmaLinux & Red Hat & \texttt{.rpm} / \texttt{dnf} & Fiksni (do 10 god.) & \texttt{systemd} / \texttt{XFS} & Kritični korporativni serveri sa SELinux zaštitom \\
+Fedora Workstation & Red Hat & \texttt{.rpm} / \texttt{dnf} & Fiksni (6 meseci) & \texttt{systemd} / \texttt{Btrfs} & Razvojna okruženja i testiranje novih tehnologija \\
+Fedora Silverblue / Kinoite & Red Hat (\textit{immutable}) & \texttt{rpm-ostree}, Flatpak & Atomski (6 meseci) & \texttt{systemd} / \texttt{Btrfs} & Bezbedne i nepromenljive radne stanice sa \textit{rollback}-om \\
+Arch Linux & Nezavisna (Arch) & \texttt{.pkg.tar.zst} / \texttt{pacman} & Kontinuirani (\textit{rolling}) & \texttt{systemd} / po izboru & Minimalistički, ručno prilagođeni sistemi i noviji hardver \\
+openSUSE Tumbleweed & SUSE & \texttt{.rpm} / \texttt{zypper} & Kontinuirani (\textit{rolling}) & \texttt{systemd} / \texttt{Btrfs} & Sveži paketi uz automatizovano testiranje (openQA) \\
+Alpine Linux & Nezavisna (\texttt{musl}) & \texttt{.apk} / \texttt{apk} & Fiksni (kratak ciklus) & \texttt{OpenRC} / \texttt{ext4} & Kontejnerske slike i okruženja sa minimalnim resursima \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\end{landscape}
+
+\subsection{Poređenje GNU/Linuxa sa drugim operativnim sistemima}
+Da bi se jasnije sagledalo mesto Linux distribucija u širem IT okruženju, korisno je uporediti ih sa glavnim alternativama koje se koriste u praksi: porodicom \textbf{Microsoft Windows}, sistemom \textbf{macOS} i operativnim sistemima iz porodice \textbf{BSD} \cite{loukides,freebsd_about}.
+
+\begin{itemize}
+    \item \textbf{GNU/Linux naspram Windows-a:} Windows je zatvoren, komercijalan operativni sistem jedinstvenog proizvođača, sa snažnom dominacijom na kancelarijskim desktop računarima, u igrama i kod specifičnog komercijalnog softvera, uz grafičku administraciju i centralizovani registar podešavanja. Linux distribucije su u velikoj meri otvorenog koda, oslanjaju se na tekstualne konfiguracione fajlove i komandnu liniju, nude visok stepen prilagodljivosti i dominiraju na serverima, u \textit{cloud} infrastrukturi i mrežnim okruženjima.
+    \item \textbf{GNU/Linux naspram macOS-a:} macOS je komercijalan, Unix-sertifikovan operativni sistem kompanije Apple, tesno vezan za hardver kompanije Apple i njen ekosistem, sa uglađenim grafičkim okruženjem i dobrim razvojnim alatima. Za razliku od macOS-a, Linux se može pokretati na širokom spektru hardvera — od starijih radnih stanica i servera do \textit{cloud} instanci i ugrađenih sistema — bez vezanosti za jednog proizvođača hardvera.
+    \item \textbf{GNU/Linux naspram BSD sistema (npr. FreeBSD):} Iako i BSD sistemi i GNU/Linux potiču iz Unix tradicije i dele mnoge komande i koncepte, BSD se razvija kao jedinstven sistem pod permisivnom BSD licencom i često se ističe čistom arhitekturom i mrežnim i skladišnim podsistemima, dok GNU/Linux spaja Linux kernel i GNU i druge alate pod GPL licencom uz znatno širi izbor distribucija i industrijsku podršku.
+\end{itemize}
